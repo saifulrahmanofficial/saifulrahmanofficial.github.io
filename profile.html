@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Profile · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="profile">
+<div id="app-header"></div>
+<main><div class="container">
+  <h1 class="tx-h1" style="margin:.4rem 0 16px">My Profile</h1>
+  <div class="pf-stats">
+    <div class="tx-stat pf-stat"><span class="tx-ic blue pf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></span><span><span class="tx-stat-lbl">Balance</span><span class="tx-stat-val" id="pf-s-balance">৳0.00</span></span></div>
+    <div class="tx-stat pf-stat"><span class="tx-ic green pf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg></span><span><span class="tx-stat-lbl">Total Orders</span><span class="tx-stat-val" id="pf-s-orders">0</span></span></div>
+    <div class="tx-stat pf-stat"><span class="tx-ic purple pf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span><span class="tx-stat-lbl">Total Spent</span><span class="tx-stat-val" id="pf-s-spent">৳0.00</span></span></div>
+    <div class="tx-stat pf-stat"><span class="tx-ic amber pf-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/><path d="M5 11.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></span><span><span class="tx-stat-lbl">Coins</span><span class="tx-stat-val" id="pf-s-coins">0.00</span></span></div>
+  </div>
+  <div class="pf-cols">
+    <div class="card">
+      <div class="pf-head-row">
+        <span class="pf-avatar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M5 20c.9-3.4 3.6-5.2 7-5.2s6.1 1.8 7 5.2"/></svg></span>
+        <span class="pf-head-txt"><b id="pf-email">—</b><span class="pf-since" id="pf-since">Member since —</span></span>
+      </div>
+      <div class="pf-rows">
+        <div class="pf-row"><span>Balance</span><b id="pf-r-balance">৳0.00</b></div>
+        <div class="pf-row"><span>Coins</span><b id="pf-r-coins">0.00</b></div>
+        <div class="pf-row"><span>Status</span><span class="badge green pf-active"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Active</span></div>
+        <div class="pf-row"><span>Account type</span><b>Customer</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="pf-h2">Activity</h2>
+      <div class="pf-rows" style="border-top:none;margin-top:0;padding-top:2px">
+        <div class="pf-row"><span>Orders placed</span><b id="pf-a-orders">0</b></div>
+        <div class="pf-row"><span>Total spent</span><b id="pf-a-spent">৳0.00</b></div>
+        <div class="pf-row"><span>Total deposited</span><b id="pf-a-dep">৳0.00</b></div>
+        <div class="pf-row"><span>Accounts owned</span><b id="pf-a-owned">0</b></div>
+        <div class="pf-row"><span>Transactions</span><b id="pf-a-tx">0</b></div>
+      </div>
+    </div>
+    <div class="pf-right">
+      <div class="card">
+        <h2 class="pf-h2">Change password</h2>
+        <form id="pf-pass-form" class="pf-pass">
+          <input type="password" id="pf-cur" placeholder="Current password" required>
+          <input type="password" id="pf-new" placeholder="New password" required>
+          <input type="password" id="pf-conf" placeholder="Confirm new password" required>
+          <button class="btn pf-wide-btn" type="submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3"/><path d="M16 5.5 19.5 9"/><path d="M13.2 8.3l3 3"/></svg>Update password</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2 class="pf-h2">API access</h2>
+        <div id="pf-api-body"></div>
+        <button class="pf-dark-btn" id="pf-genkey"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v5h-5"/></svg>Generate key</button>
+        <a class="pf-doc-btn" href="api-docs.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>API documentation</a>
+        <p class="pf-note">Buy, check stock and read orders from your own software.</p>
+      </div>
+    </div>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

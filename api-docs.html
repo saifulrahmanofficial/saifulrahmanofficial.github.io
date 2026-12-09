@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reseller API Docs · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="static">
+<div id="app-header"></div>
+<main><div class="container">
+  <div class="card">
+    <div class="api-badges"><span class="api-badge">1.1.0</span><span class="api-badge">OAS 3.1.0</span></div>
+    <h1 class="api-title"><span class="site-name">Mail &amp; IP Store</span> Reseller API</h1>
+    <p class="api-desc">Buy accounts, check live stock and prices, and manage your orders from your own software.</p>
+    <div class="api-base"><span class="api-base-lbl">BASE URL</span><code>https://saifulrahmanofficial.github.io/mail143-site/api/v1</code><span class="api-env">Production</span></div>
+    <h2 class="static-h2">Quick start</h2>
+    <p class="api-p">Get a key: sign in on the website → <a href="profile.html">Profile → API access</a> → Generate key. Then send it on every request:</p>
+    <pre class="api-code">Authorization: Bearer YOUR_KEY</pre>
+    <p class="api-p">An <code>X-API-Key: YOUR_KEY</code> header works too. Browsing the catalogue needs no key; with a key you see your own prices and any private products. A wrong key is rejected with 401. An <code>api_key</code> query parameter still works but is not recommended, because URLs end up in logs.</p>
+    <h2 class="static-h2">Responses &amp; errors</h2>
+    <p class="api-p">Responses are JSON. Lists are paginated — follow the page metadata in each response. Errors return an error object with a message and a status code (401 for a bad key, 404 for a missing item, 422 for invalid input). There are no rate limits for normal use; retry safely by repeating the same request — order creation is idempotent per request key.</p>
+    <h2 class="static-h2">Code samples</h2>
+    <p class="api-p">Samples are available in PHP, Python and Node.js. Python example:</p>
+    <pre class="api-code">import requests
+r = requests.get("https://saifulrahmanofficial.github.io/mail143-site/api/v1/products",
+                 headers={"Authorization": "Bearer YOUR_KEY"})
+print(r.json())</pre>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Catalogue</h2>
+    <p class="api-sec-sub">Products, categories, live stock and price quotes. Browsing needs no key; send one to see your own prices and private products.</p>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/categories</code><span class="api-ep-d">Categories that have at least one product you can buy, in store order.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/products</code><span class="api-ep-d">Every product you can buy, with your price and live stock. Filter with category, q and in_stock.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/products/{product}</code><span class="api-ep-d">One product by id or slug.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/products/{product}/stock</code><span class="api-ep-d">A light stock check for one product.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/products/{product}/quote</code><span class="api-ep-d">Exactly what an order would cost you, and whether your balance covers it. Nothing is bought.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Orders</h2>
+    <p class="api-sec-sub">Buy accounts and read your orders. Accounts are returned one per line, exactly as delivered.</p>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/orders</code><span class="api-ep-d">Your orders, newest first. Accounts are not included here; fetch one order to get them.</span></div>
+    <div class="api-ep"><span class="api-m post">POST</span><code>/orders</code><span class="api-ep-d">Charges your balance and delivers the accounts in the response.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/orders/{id}</code><span class="api-ep-d">One of your orders, with its accounts — one per line, exactly as delivered.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/orders/{id}/accounts</code><span class="api-ep-d">Just the accounts. With ?format=txt you get plain text, one account per line.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Account</h2>
+    <p class="api-sec-sub">Your profile, balance, personal discounts and referral programme.</p>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/me</code><span class="api-ep-d">Who the key belongs to, and the balance.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/balance</code><span class="api-ep-d">Balance and coins. coin_value is what one coin is worth.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/stats</code><span class="api-ep-d">Order and spending totals.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/discounts</code><span class="api-ep-d">Discounts set up for your account that are live now.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/referrals</code><span class="api-ep-d">Your referral link and the coins it earned.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Wallet</h2>
+    <p class="api-sec-sub">Balance movements and deposits.</p>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/transactions</code><span class="api-ep-d">Purchases, deposits, refunds and adjustments, newest first.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/deposits</code><span class="api-ep-d">Your top-ups and their status, newest first. Deposits are made on the website.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Verification codes</h2>
+    <p class="api-sec-sub">Codes (OTP) for email addresses bought for verification.</p>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/otp-orders</code><span class="api-ep-d">Email addresses you bought for verification, with any code received.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/code/fetch</code><span class="api-ep-d">Fetch the code for a Gmail OTP read link. No API key: the link is the secret, so keep it private.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/otp-orders/{id}/code</code><span class="api-ep-d">Checks for the code. While waiting, poll again after the retry interval in the response.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/otp-orders/lookup</code><span class="api-ep-d">The same code lookup, found by the address instead of the id.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">System</h2>
+    <p class="api-sec-sub">Service status and this specification.</p>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/status</code><span class="api-ep-d">Whether the API is up or in maintenance, its version and the server time. No key needed.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/openapi.json</code><span class="api-ep-d">The OpenAPI 3.1 document, for code generators and API tools.</span></div>
+    <div class="api-ep"><span class="api-m get">GET</span><code>/postman.json</code><span class="api-ep-d">Every endpoint as a Postman collection (v2.1). Import it and set the api_key variable.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Deprecated</h2>
+    <p class="api-sec-sub">Older paths kept working for existing integrations. They answer with a Deprecation header and a link to the replacement.</p>
+    <div class="api-ep dep"><span class="api-m get">GET</span><code>/stock/{id}</code><span class="api-ep-d">Use GET /products/{product}/stock.</span></div>
+    <div class="api-ep dep"><span class="api-m get">GET</span><code>/quote</code><span class="api-ep-d">Use GET /products/{product}/quote.</span></div>
+    <div class="api-ep dep"><span class="api-m post">POST</span><code>/purchase</code><span class="api-ep-d">Use POST /orders, which returns the full order.</span></div>
+    <div class="api-ep dep"><span class="api-m get">GET</span><code>/api-orders</code><span class="api-ep-d">Use GET /otp-orders.</span></div>
+    <div class="api-ep dep"><span class="api-m get">GET</span><code>/otp/{id}</code><span class="api-ep-d">Use GET /otp-orders/{id}/code.</span></div>
+    <div class="api-ep dep"><span class="api-m get">GET</span><code>/otp</code><span class="api-ep-d">Use GET /otp-orders/lookup.</span></div>
+  </div>
+
+  <div class="card api-sec">
+    <h2 class="api-sec-h">Models</h2>
+    <div class="api-models">Status · Category · ProductRef · DiscountTerms · Product · Stock · Quote · CreateOrder · OrderSummary · Order · AccountList · Me · Balance · Stats · Discount · Referrals · Transaction · Deposit · OtpOrder · LegacyPurchase · LegacyOtpOrder · LegacyOtpCode · PageMeta · BalanceMeta · RetryMeta · Error</div>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

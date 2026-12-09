@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deposit · Mail & IP Store</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="deposit">
+<div id="app-header"></div>
+<main><div class="container">
+  <div class="dep-head">
+    <div>
+      <h1>Add funds</h1>
+      <p class="dep-sub">Top up your wallet, then buy anything on the site instantly.</p>
+    </div>
+    <a class="dep-hist" href="deposit-history.html">Deposit history</a>
+  </div>
+  <div class="dep-grid">
+    <div class="dep-left">
+      <div class="dep-card">
+        <div class="step-head"><span class="step-num">1</span><span class="step-title">How much do you want to add?</span></div>
+        <div class="dep-amount-box" id="dep-amount-box"><span class="dep-cur">৳</span><input id="dep-amount" type="number" placeholder="0" min="0"></div>
+        <div class="dep-note" id="dep-error"></div>
+        <div class="dep-quick-label">Quick amounts</div>
+        <div class="chips">
+          <button class="chip" data-v="13">৳13</button><button class="chip" data-v="500">৳500</button>
+          <button class="chip" data-v="1000">৳1,000</button><button class="chip" data-v="2000">৳2,000</button>
+          <button class="chip" data-v="5000">৳5,000</button>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="step-head"><span class="step-num">2</span><span class="step-title">Pay with</span></div>
+        <div class="dep-methods" id="dep-methods"></div>
+      </div>
+    </div>
+    <div class="dep-summary">
+      <div class="dep-sum-top">
+        <div class="dep-sum-lbl">Wallet balance</div>
+        <div class="dep-sum-bal" id="sum-balance">৳0.00</div>
+        <div class="dep-sum-lbl">After this deposit</div>
+        <div class="dep-sum-after" id="sum-after">৳0.00</div>
+      </div>
+      <div class="dep-sum-bottom">
+        <div class="dep-kv"><span>Adding</span><b id="sum-amount">—</b></div>
+        <div class="dep-kv"><span>Method</span><b id="sum-method">Choose one</b></div>
+        <button class="btn" id="dep-pay" disabled>Enter an amount</button>
+        <div class="dep-pay-note" id="dep-note"></div>
+      </div>
+    </div>
+  </div>
+  <div class="dep-recent-head"><h2>Recent deposits</h2><a href="deposit-history.html">See all</a></div>
+  <div class="dep-recent-card"><div id="dep-recent"></div></div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

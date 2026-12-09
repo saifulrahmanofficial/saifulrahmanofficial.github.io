@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Gateway · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="gateway">
+<main><div class="gw-wrap"><div class="gw-card">
+  <div id="gw-main">
+    <div class="gw-topbar"><a class="gw-back" href="deposit.html" aria-label="Back to deposit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></a></div>
+    <img id="gw-logo" class="gw-logo" alt="Merchant Logo" style="display:none">
+    <div class="gw-merchant-box">
+      <img class="gw-merchant-icon" src="assets/logo.webp" alt="">
+      <div>
+        <div class="gw-merchant-name" id="gw-merchant">Mail & IP Store</div>
+        <div class="gw-amount" id="gw-amount">0.00 BDT</div>
+      </div>
+    </div>
+    <div class="gw-steps" id="gw-steps"></div>
+    <div id="gw-mobile-wrap" style="display:none">
+      <label class="gw-label" for="gw-mobile">Mobile Number</label>
+      <input id="gw-mobile" type="tel" placeholder="Enter your mobile number">
+    </div>
+    <label class="gw-label" for="gw-trx">Transaction ID</label>
+    <input id="gw-trx" type="text" placeholder="Enter Transaction ID">
+    <div class="gw-error" id="gw-error" style="display:none"></div>
+    <button id="gw-verify">Verify</button>
+    <div class="gw-footer">Your payment is secured with 256-bit encryption<br>Powered by <b>PipraPay</b></div>
+  </div>
+  <div id="gw-done" style="display:none;text-align:center">
+    <div class="gw-badge ok"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5 9.5 17 4 11.5"/></svg></div>
+    <h2>Payment Successful!</h2>
+    <div id="gw-receipt"></div>
+    <p class="muted">Redirecting to your deposit history…</p>
+  </div>
+</div></div></main>
+<script src="app.js?v=14"></script>
+</body></html>

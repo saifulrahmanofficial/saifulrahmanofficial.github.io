@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="order">
+<div id="app-header"></div>
+<main><div class="container">
+  <a class="ord-back" href="orders.html">← Back to orders</a>
+  <div class="ord-detail-card">
+    <div class="ord-head">
+      <span class="ord-head-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+      <div class="ord-head-main">
+        <div class="ord-oid"><span id="ord-oid">ORDER</span><button class="ord-copyid" id="ord-copyid" title="Copy order number"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        <h1 class="ord-head-name" id="ord-pname">—</h1>
+        <div class="ord-head-meta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ord-metaline">—</span></div>
+      </div>
+      <span class="ord-head-status" id="ord-status-pill"></span>
+    </div>
+    <div class="ord-stats" id="ord-stats">
+      <div class="ord-stat"><div class="ord-stat-lbl">Quantity</div><div class="ord-stat-val" id="ord-qty">—</div></div>
+      <div class="ord-stat"><div class="ord-stat-lbl">Unit price</div><div class="ord-stat-val" id="ord-unit">—</div></div>
+      <div class="ord-stat"><div class="ord-stat-lbl">Delivered</div><div class="ord-stat-val" id="ord-delivered">—</div></div>
+      <div class="ord-stat blue"><div class="ord-stat-lbl">Total paid</div><div class="ord-stat-val" id="ord-total">—</div></div>
+    </div>
+  </div>
+  <div id="ord-body">
+    <div class="card ord-accounts-card">
+      <div class="ord-accounts-head">
+        <div>
+          <h3 class="ord-accounts-title">Delivered accounts</h3>
+          <div class="ord-accounts-sub"><span id="ord-count">0</span> items</div>
+        </div>
+        <span class="ord-accounts-actions">
+          <button class="btn" id="ord-copyall"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy all</button>
+          <button class="btn light ord-file-btn" id="ord-txt">TXT</button>
+          <button class="btn light ord-file-btn" id="ord-csv">CSV</button>
+        </span>
+      </div>
+      <textarea class="ord-items" id="ord-items" readonly></textarea>
+      <p class="ord-warn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg>Keep these credentials safe. They stay available on this page, but cannot be recovered if your account is compromised.</p>
+    </div>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

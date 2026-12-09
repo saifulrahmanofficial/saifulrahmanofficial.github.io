@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Panel · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=4"></head>
+<body data-page="admin">
+<div id="app-header"></div>
+<main><div class="container">
+  <div id="adm-gate" class="card" style="max-width:420px;margin:2.5rem auto;text-align:center">
+    <img src="assets/logo.webp" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">
+    <h3>Admin Panel</h3>
+    <p class="muted">Enter the admin password to continue.</p>
+    <input id="adm-pass" type="password" placeholder="Admin password">
+    <p id="adm-pass-err" class="small" style="color:#DC2626;display:none">Wrong password. Try again.</p>
+    <button id="adm-enter" class="btn" style="width:100%">Enter Admin Panel</button>
+  </div>
+  <div id="adm-wrap" style="display:none">
+  <h2 class="page-title" style="margin:.4rem 0 .2rem">Admin Panel</h2>
+  <p class="muted" style="margin-bottom:1rem">Everything here is saved to the store database and updates the live storefront instantly.</p>
+  <div class="tabs" id="adm-tabs">
+    <button class="tab active" data-sec="dashboard">Dashboard</button>
+    <button class="tab" data-sec="categories">Categories</button>
+    <button class="tab" data-sec="products">Products</button>
+    <button class="tab" data-sec="stock">Stock</button>
+    <button class="tab" data-sec="orders">Orders</button>
+    <button class="tab" data-sec="deposits">Deposits</button>
+    <button class="tab" data-sec="methods">Payment Methods</button>
+    <button class="tab" data-sec="users">Users</button>
+    <button class="tab" data-sec="settings">Settings</button>
+  </div>
+
+  <section class="adm-sec active" id="sec-dashboard">
+    <div class="stat-grid" id="adm-stats"></div>
+    <div class="card"><h3>How it works</h3>
+      <p style="line-height:1.8"><b>Categories</b> — reorder with ↑/↓; the storefront pills follow the same order.<br>
+      <b>Products</b> — add/edit/delete; the shop grids render from this list.<br>
+      <b>Stock</b> — paste real stock lines for a product; buyers receive the top lines on the order page.<br>
+      <b>Deposits</b> — approve to credit the user wallet, reject to refuse (or reverse an approved one).<br>
+      <b>Payment Methods</b> — the Deposit page renders its method cards from this list.<br>
+      <b>Settings</b> — site name, support Telegram and the dashboard announcement banner.</p>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-categories">
+    <div class="card"><h3>Add Category</h3>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px"><input id="ac-name" type="text" placeholder="New category name, e.g. Telegram Accounts"></div>
+        <button class="btn" id="ac-add">Add Category</button>
+      </div>
+    </div>
+    <div class="card"><h3>Categories (storefront order)</h3>
+      <table><thead><tr><th>#</th><th>Name</th><th>Products</th><th>Actions</th></tr></thead><tbody id="ac-list"></tbody></table>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-products">
+    <div class="card"><h3 id="ap-form-title">Add / Edit Product</h3>
+      <input type="hidden" id="ap-id">
+      <div class="adm-form">
+        <label>Product name<input id="ap-name" type="text" placeholder="e.g. Hotmail 1 Day"></label>
+        <label>Category<select id="ap-cat"></select></label>
+        <label>Price (৳)<input id="ap-price" type="number" step="0.01" min="0" placeholder="0.00"></label>
+        <label>Domain<input id="ap-domain" type="text" placeholder="e.g. hotmail.com"></label>
+        <label>Delivery type<select id="ap-delivery"><option value="instant">Instant Delivery</option><option value="preorder">Pre-order (badge)</option></select></label>
+        <label>Stock (count)<input id="ap-stock" type="number" min="0" value="0"></label>
+      </div>
+      <p class="muted small" style="margin-bottom:.6rem">Tip: to sell real items, load actual stock lines in the <b>Stock</b> tab — then the stock count follows the loaded lines.</p>
+      <button class="btn" id="ap-save">Add Product</button>
+      <button class="btn light" style="border:1px solid var(--border)" id="ap-cancel">Cancel edit</button>
+    </div>
+    <div class="card"><h3>Products</h3>
+      <div class="searchrow"><div style="min-width:220px"><select id="ap-filter"></select></div></div>
+      <table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Delivery</th><th>Actions</th></tr></thead><tbody id="ap-list"></tbody></table>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-stock">
+    <div class="card"><h3>Load Stock Lines</h3>
+      <label class="small muted">Product</label>
+      <select id="as-product" style="margin:.3rem 0 .6rem"></select>
+      <p class="muted small" id="as-info" style="margin-bottom:.6rem"></p>
+      <label class="small muted">Stock lines — one per line, in the delivered format (e.g. <code>email|password|token</code>, <code>host:port:user:pass</code>)</label>
+      <textarea class="codebox" id="as-lines" placeholder="user1@hotmail.com|Pass123|M.C5xx_TOKEN&#10;user2@hotmail.com|Pass456|M.C5xx_TOKEN" style="margin:.3rem 0"></textarea>
+      <button class="btn" id="as-save">Save Stock Lines</button>
+      <button class="btn light" style="border:1px solid var(--border)" id="as-clear">Clear loaded lines</button>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-orders">
+    <div class="card"><h3>All Orders</h3>
+      <table><thead><tr><th>Order</th><th>Product</th><th>Qty</th><th>Total</th><th>Date</th><th>Status</th><th>Delivered Items</th></tr></thead><tbody id="ao-list"></tbody></table>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-deposits">
+    <div class="card"><h3>Deposit Requests</h3>
+      <p class="muted small" style="margin-bottom:.6rem">Approving credits the user wallet; rejecting a Pending request refuses it, rejecting an Approved one debits the wallet back (reversal).</p>
+      <table><thead><tr><th>#</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="ad-list"></tbody></table>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-methods">
+    <div class="card"><h3>Add / Edit Payment Method</h3>
+      <input type="hidden" id="am-key">
+      <div class="adm-form">
+        <label>Method name<input id="am-name" type="text" placeholder="e.g. bKash Merchant"></label>
+        <label>Number / wallet ID<input id="am-number" type="text" placeholder="e.g. 017XXXXXXXX"></label>
+        <label>Minimum (৳)<input id="am-min" type="number" step="0.01" min="0" placeholder="e.g. 25"></label>
+        <label>Logo URL (optional)<input id="am-logo" type="url" placeholder="https://…/logo.png"></label>
+      </div>
+      <button class="btn" id="am-save">Add Method</button>
+      <button class="btn light" style="border:1px solid var(--border)" id="am-cancel">Cancel edit</button>
+    </div>
+    <div class="card"><h3>Payment Methods (shown on the Deposit page)</h3>
+      <table><thead><tr><th>Method</th><th>Number</th><th>Minimum</th><th>Actions</th></tr></thead><tbody id="am-list"></tbody></table>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-users">
+    <div class="card"><h3>Users &amp; Balances</h3>
+      <p class="muted small" style="margin-bottom:.6rem">Type a +/− amount and press Apply. Adjusting your own account updates your wallet immediately.</p>
+      <table><thead><tr><th>User</th><th>Joined</th><th>Balance</th><th>Adjust</th></tr></thead><tbody id="au-list"></tbody></table>
+    </div>
+  </section>
+
+  <section class="adm-sec" id="sec-settings">
+    <div class="card"><h3>Site Settings</h3>
+      <div class="adm-form">
+        <label>Site name<input id="set-name" type="text"></label>
+        <label>Support Telegram (@handle or link)<input id="set-tg" type="text" placeholder="@H143CARE"></label>
+        <label>Admin password<input id="set-pass" type="text" placeholder="Password for /admin"></label>
+      </div>
+      <label class="small muted" style="font-weight:600">Announcement banner (dashboard headline)<input id="set-banner" type="text" style="margin-top:.3rem"></label>
+      <label class="small muted" style="font-weight:600;display:block;margin-top:.6rem">Banner sub-text<input id="set-bannersub" type="text" style="margin-top:.3rem"></label>
+      <button class="btn" id="set-save" style="margin-top:.9rem">Save Settings</button>
+    </div>
+  </section>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

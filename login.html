@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In · Mail & IP Store</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="login">
+<main class="auth-wrap">
+  <div class="auth-col">
+    <a class="auth-brand" href="index.html"><img src="assets/logo.webp" alt="Mail & IP Store logo"><span class="site-name">Mail &amp; IP Store</span></a>
+    <div class="auth-card">
+      <h1 id="auth-title">Sign In</h1>
+      <p class="muted auth-sub" id="auth-sub">Welcome back. Enter your details to continue.</p>
+      <div id="auth-msg" style="display:none" role="alert"></div>
+      <form id="auth-form">
+        <label>Email address
+          <span class="field"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.3 7.7 5.4 7.7-5.4H4.3zM20 8.2l-8 5.6-8-5.6V19h16V8.2z"/></svg><input type="email" id="auth-email" placeholder="you@example.com" required></span>
+        </label>
+        <div class="pass-row"><label style="margin:0" for="auth-pass">Password</label><a href="#" id="auth-forgot">Forgot?</a></div>
+        <span class="field"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg><input type="password" id="auth-pass" placeholder="••••••••" required><button type="button" class="eye" id="auth-eye" aria-label="Show password"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5c5 0 9.3 3 11 7-1.7 4-6 7-11 7S2.7 16 1 12c1.7-4 6-7 11-7zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></button></span>
+        <div id="auth-confirm-wrap" style="display:none"><label>Confirm password<input type="password" id="auth-pass2" placeholder="••••••••"></label></div>
+        <div id="auth-code-wrap" style="display:none"><label>Verification code<input type="text" id="auth-code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></label></div>
+        <button class="btn" type="submit" id="auth-btn">Sign In</button>
+      </form>
+      <p id="auth-resend-wrap" style="display:none;margin-top:14px;text-align:center">Didn't get the email? <a href="#" id="auth-resend">Resend email</a></p>
+      <p style="margin-top:30px;text-align:center" id="auth-switch"></p>
+    </div>
+    <nav class="auth-links"><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</main>
+<script src="app.js?v=16"></script>
+<script>document.getElementById('auth-eye').addEventListener('click',function(){var p=document.getElementById('auth-pass');p.type=p.type==='password'?'text':'password';});</script>
+</body></html>

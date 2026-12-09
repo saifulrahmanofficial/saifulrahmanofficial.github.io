@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transactions · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="transactions">
+<div id="app-header"></div>
+<main><div class="container">
+  <div class="ord-title-row">
+    <h1 class="tx-h1">Transactions</h1>
+    <button class="tx-export-btn" id="tx-export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></svg>Export CSV</button>
+  </div>
+  <div class="tx-stats">
+    <div class="tx-stat"><span class="tx-ic green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M5 20h14"/></svg></span><span><span class="tx-stat-lbl">Deposited</span><span class="tx-stat-val" id="tx-dep">৳0.00</span></span></div>
+    <div class="tx-stat"><span class="tx-ic blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg></span><span><span class="tx-stat-lbl">Purchased</span><span class="tx-stat-val" id="tx-pur">৳0.00</span></span></div>
+    <div class="tx-stat"><span class="tx-ic purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg></span><span><span class="tx-stat-lbl">Refunded</span><span class="tx-stat-val" id="tx-ref">৳0.00</span></span></div>
+  </div>
+  <div class="card tx-filter">
+    <span class="tx-field"><label for="tx-type">Type</label><select id="tx-type"><option value="">All types</option><option>Admin Credit</option><option>Deposit</option><option>Purchase</option><option>Refund</option></select></span>
+    <span class="tx-field"><label for="tx-from">From date</label><input type="date" id="tx-from"></span>
+    <span class="tx-field"><label for="tx-to">To date</label><input type="date" id="tx-to"></span>
+    <button class="tx-filter-btn" id="tx-filter">Filter</button>
+    <button class="tx-reset-btn" id="tx-reset">Reset</button>
+  </div>
+  <div class="card ord-table-card">
+    <div class="ord-table-wrap">
+      <table class="ord-table tx-table"><thead><tr><th>#</th><th>Type</th><th>Description</th><th>Method</th><th style="text-align:right">Amount</th><th>Status</th><th>Date</th></tr></thead><tbody id="tx-rows"></tbody></table>
+    </div>
+    <div class="ord-empty" id="tx-empty" style="display:none">
+      <div class="ord-empty-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="m13 3 4 4-4 4"/><path d="M20 17H7"/><path d="m11 13-4 4 4 4"/></svg></div>
+      <h3 style="font-weight:500;color:#6b7280">No transactions match your filters.</h3>
+    </div>
+    <div class="ord-pager" id="tx-pager">
+      <span class="ord-page-info" id="tx-page-info"></span>
+      <span class="ord-pager-btns" id="tx-pager-btns"></span>
+    </div>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

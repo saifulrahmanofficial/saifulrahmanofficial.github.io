@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gmail Codes · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="gmail-codes">
+<div id="app-header"></div>
+<main><div class="container">
+  <div id="gc-main">
+    <div class="gc-head">
+      <span class="gc-key-tile"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3"/><path d="M16 5.5 19.5 9"/><path d="M13.2 8.3l3 3"/></svg></span>
+      <div>
+        <h1 class="gc-h1">Gmail Codes</h1>
+        <p class="gc-sub">Retrieve the verification code sent to an address you purchased.</p>
+      </div>
+    </div>
+    <div class="card gc-banner">
+      <div>
+        <h3 class="gc-banner-title">Gmail Code</h3>
+        <p class="gc-banner-text">Get the latest verification code for a Gmail address you purchased.</p>
+      </div>
+      <a class="btn gc-banner-btn" href="#gmail-code">Get Gmail Code</a>
+    </div>
+    <div class="gc-sec">GET INBOX MESSAGE</div>
+    <p class="gc-sub" style="margin:-.4rem 0 1rem">Read Hotmail/Outlook inbox messages via OAuth2 or Graph API.</p>
+    <div class="card gc-panel-card">
+      <label class="gc-label" for="inbox-mode">Mode</label>
+      <select id="inbox-mode"><option>OAuth2 (Recommended)</option><option>Graph API</option></select>
+      <label class="gc-label" for="inbox-input" style="margin-top:14px">Account</label>
+      <input id="inbox-input" type="text" placeholder="email|refresh_token|client_id|client_secret">
+      <p class="gc-helper">Format: email|refresh_token|client_id|client_secret</p>
+      <button class="btn gc-panel-btn" id="inbox-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Get Inbox Message</button>
+      <div id="inbox-out"></div>
+    </div>
+  </div>
+
+  <div id="tool-gmail" style="display:none">
+    <a href="#" class="gc-back">← Back</a>
+    <h2 class="gc-panel-h">Gmail Code</h2>
+    <p class="gc-sub" style="margin-bottom:1rem">Get the latest verification code for a Gmail address you purchased.</p>
+    <div class="gc-sec">LOOK UP BY ADDRESS</div>
+    <div class="card gc-lookup-card">
+      <label class="gc-label" for="gc-lookup">Email address</label>
+      <div class="gc-lookup-row">
+        <input id="gc-lookup" type="email" placeholder="address@example.com">
+        <button class="btn gc-getcode" id="gc-lookup-btn">Get code</button>
+      </div>
+      <p class="gc-helper">Enter the address exactly as it appears in your order.</p>
+      <div id="gc-lookup-out"></div>
+    </div>
+    <div class="gc-sec">YOUR ADDRESSES <span class="gc-count" id="gc-count">0</span></div>
+    <div class="card gc-table-card">
+      <div class="ord-table-wrap">
+        <table class="ord-table gc-table"><thead><tr><th>Email</th><th>Product</th><th>Status</th><th>Code</th><th>Purchased</th><th style="text-align:right">Action</th></tr></thead><tbody id="gc-addrs"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

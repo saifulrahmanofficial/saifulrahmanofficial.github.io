@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deposit History · Mail & IP Store</title><link rel="stylesheet" href="style.css?v=2"></head>
+<body data-page="deposit-history">
+<div id="app-header"></div>
+<main><div class="container">
+  <div id="dh-alert"></div>
+  <div class="dh-head">
+    <h1 class="tx-h1" style="margin:0">Deposit History</h1>
+    <span class="dh-head-btns"><a class="dh-alltx" href="transactions.html">All transactions</a><a class="dh-add" href="deposit.html">+ Add funds</a></span>
+  </div>
+  <div class="dh-periods" id="dh-periods">
+    <button class="dh-pill active" data-period="all">All time</button>
+    <button class="dh-pill" data-period="today">Today</button>
+    <button class="dh-pill" data-period="yesterday">Yesterday</button>
+    <button class="dh-pill" data-period="7d">7 days</button>
+    <button class="dh-pill" data-period="30d">30 days</button>
+  </div>
+  <div class="card dh-summary-card">
+    <h2 class="pf-h2">Received by wallet</h2>
+    <div id="dh-summary"></div>
+    <div class="dh-total-row"><span><b>Total</b> <span class="muted" id="dh-total-count">0 deposits</span></span><b id="dh-total-amt">৳0.00</b></div>
+    <div id="dh-pending"></div>
+  </div>
+  <div class="card ord-filter dh-filter">
+    <div class="ord-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg><input id="dh-search" type="search" placeholder="Transaction ID or sender"></div>
+    <select id="dh-status" class="ord-select"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Completed</option><option>Rejected</option><option>Failed</option></select>
+    <select id="dh-wallet" class="ord-select"><option value="">All wallets</option></select>
+    <label class="dh-date-lbl">From date<input id="dh-from" type="date" class="ord-select"></label>
+    <label class="dh-date-lbl">Up to date<input id="dh-to" type="date" class="ord-select"></label>
+    <button class="ord-filter-btn" id="dh-filter">Filter</button>
+    <button class="ord-reset-btn" id="dh-reset">Reset</button>
+  </div>
+  <div class="card ord-table-card">
+    <div class="ord-table-wrap"><table class="ord-table">
+      <thead><tr><th>#</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody id="dh-rows"></tbody>
+    </table></div>
+    <div class="tx-empty" id="dh-empty" style="display:none"><span class="tx-empty-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span>No deposits match your filters.</div>
+    <div class="ord-pager" id="dh-pager"><span id="dh-page-info"></span><span class="ord-pager-btns" id="dh-pager-btns"></span></div>
+  </div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · Mail & IP Store</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="dashboard">
+<div id="app-header"></div>
+<main><div class="container">
+  <div id="welcome"></div>
+  <div class="offer-banner">
+    <div class="ob-top"><span class="tag">EXCLUSIVE</span><span class="ob-badge" id="dash-banner-badge" style="display:none"></span></div>
+    <div class="ob-pill"><span class="ob-dot"></span><span id="dash-banner-sub">All kinds of Gmail service OTPs are available — DM on Telegram to buy.</span></div>
+    <h2 id="dash-banner-title">Mail & IP Store সাইটে সব ধরনের Gmail সার্ভিসের OTP পাওয়া যাচ্ছে।</h2>
+    <a class="ob-btn" id="dash-banner-btn" href="https://t.me/H143CARE" target="_blank" rel="noopener">DM on Telegram to buy →</a>
+  </div>
+  <div class="searchrow">
+    <div class="grow search-wrap">
+      <svg class="search-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="dash-search" type="search" placeholder="Search products or domains">
+      <span class="kbd">/</span>
+    </div>
+  </div>
+  <div class="search-tools">
+    <select id="dash-sort" style="width:auto">
+      <option value="featured">Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="popular">Most Popular</option>
+      <option value="stock">Stock: High to Low</option>
+    </select>
+    <button class="btn light" id="clear-search">Clear search</button>
+  </div>
+  <div class="muted small" id="match-note"></div>
+  <div class="pills" id="dash-pills"></div>
+  <div class="cathead" id="dash-cathead" style="display:none"></div>
+  <div class="grid" id="dash-grid"></div>
+</div></main>
+<div id="app-footer"></div>
+<script src="app.js?v=14"></script>
+</body></html>
